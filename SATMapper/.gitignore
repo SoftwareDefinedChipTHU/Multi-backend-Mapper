@@ -1,0 +1,8 @@
+/build/
+/CaDiCaL/build/
+/CaDiCaL/makefile
+/CaDiCaL/src/makefile
+/CaDiCaL/configure.log
+*.sat.map
+*.sat.txt
+*.checkpoint.json

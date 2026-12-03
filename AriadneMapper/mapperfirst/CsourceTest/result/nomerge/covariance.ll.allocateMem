@@ -1,0 +1,4 @@
+&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& allocate @data at 1 with size 1024
+&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& allocate @mean at 1025 with size 32
+&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& allocate @symmat at 1057 with size 1024
+&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& allocate %0 at 2081 with size 1

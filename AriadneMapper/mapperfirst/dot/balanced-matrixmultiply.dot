@@ -1,0 +1,56 @@
+digraph G {
+loadi0[opcode=loadi][name=i][level=1];
+mul1[opcode=mul][level=1];
+const2[opcode=const][data=20][level=1];
+add3[opcode=add][level=2];
+const4[opcode=const][data=220][level=2];
+add5[opcode=add][level=3];
+loadi6[opcode=loadi][name=A1][level=5];
+mul7[opcode=mul][level=2];
+const8[opcode=const][data=20][level=2];
+add9[opcode=add][level=3];
+const10[opcode=const][data=220][level=3];
+loadi11[opcode=loadi][name=j][level=4];
+add12[opcode=add][level=4];
+loadi13[opcode=loadi][name=B1][level=5];
+mul14[opcode=mul][level=5];
+add15[opcode=add][level=6];
+storei16[opcode=storei][level=6];
+add17[opcode=add][level=1];
+const18[opcode=const][data=1][level=1];
+add19[opcode=add][level=2];
+const20[opcode=const][data=0][level=2];
+add21[opcode=add][level=4];
+const22[opcode=const][data=0][level=4];
+const23[opcode=const][data=0][level=4];
+const24[opcode=const][data=0][level=4];
+const25[opcode=const][data=0][level=4];
+loadi6->mul14[operand=1][size=32]; //A1->mul
+loadi13->mul14[operand=0][size=32]; //B1->mul
+mul14->add15[operand=0][size=32]; //mul->add
+add15->storei16[operand=0][size=32]; //add->store
+const23->storei16[operand=1][size=32]; //add->store
+add15->add15[operand=1][size=32]; //add->add
+add17->add3[operand=1][size=32]; //add->gep_add_sgh
+add17->mul7[operand=1][size=32]; //add->gep_mul
+add17->add17[operand=0][size=32]; //add->add
+const24->loadi0[operand=0][size=32]; //i->gep_mul
+loadi0->mul1[operand=1][size=32]; //i->gep_mul
+const2->mul1[operand=0][size=32]; //20->gep_mul
+const4->add3[operand=0][size=32]; //base->gep_add_sgh
+mul1->add19[operand=0][size=32]; //gep_mul->gep_add
+add3->add5[operand=1][size=32]; //gep_add_sgh->gep_add
+add5->add21[operand=0][size=32]; //gep_add->A1
+const8->mul7[operand=0][size=32]; //20->gep_mul
+const10->add9[operand=0][size=32]; //base->gep_add_array
+mul7->add9[operand=1][size=32]; //gep_mul->gep_add_array
+add9->add12[operand=0][size=32]; //gep_add_array->gep_add
+const25->loadi11[operand=0][size=32]; //i->gep_mul
+loadi11->add12[operand=1][size=32]; //j->gep_add
+add12->loadi13[operand=0][size=32]; //gep_add->B1
+const18->add17[operand=1][size=32]; //1->add
+const20->add19[operand=1][size=32];//0->add19
+add19->add5[operand=0][size=32]; //gep_mul->gep_add
+const22->add21[operand=1][size=32];//0->add21
+add21->loadi6[operand=0][size=32]; //gep_add->A1
+}

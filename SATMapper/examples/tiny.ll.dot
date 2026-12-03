@@ -1,0 +1,9 @@
+digraph tiny {
+const99[opcode=const][data=1];
+loadi1[opcode=loadi][level=0];
+addi2[opcode=addi][level=0];
+storei3[opcode=storei][level=0];
+const99 -> addi2[operand=1];
+loadi1 -> addi2[operand=0];
+addi2 -> storei3[operand=0];
+}

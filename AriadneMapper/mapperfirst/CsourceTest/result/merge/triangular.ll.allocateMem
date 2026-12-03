@@ -1,0 +1,4 @@
+&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& allocate @y at 1 with size 100
+&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& allocate @a at 101 with size 10000
+&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& allocate @x at 10101 with size 100
+&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& allocate %0 at 10201 with size 1

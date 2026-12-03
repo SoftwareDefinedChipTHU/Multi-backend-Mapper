@@ -1,0 +1,7 @@
+&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& allocate @A at 1 with size 100
+&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& allocate @B at 101 with size 100
+&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& allocate @tmp at 201 with size 100
+&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& allocate @D at 301 with size 100
+&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& allocate @C at 401 with size 100
+&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& allocate %0 at 501 with size 1
+&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& allocate %1 at 502 with size 1

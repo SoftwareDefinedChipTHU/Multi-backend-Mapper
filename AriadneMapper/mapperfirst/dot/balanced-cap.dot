@@ -1,0 +1,92 @@
+digraph G {
+add0[opcode=add][level=2];
+const1[opcode=const][data=220][level=2];
+load2[opcode=load][name=a][level=3];
+mul3[opcode=mul][level=3];
+const4[opcode=const][data=3][level=3];
+load5[opcode=load][name=c1][level=4];
+const6[opcode=const][data=220][level=4];
+mul7[opcode=mul][level=4];
+arl8[opcode=arl][level=5];
+const9[opcode=const][data=2][level=5];
+add10[opcode=add][level=2];
+const11[opcode=const][data=220][level=2];
+load12[opcode=load][name=m][level=4];
+mul13[opcode=mul][level=4];
+arl14[opcode=arl][level=5];
+const15[opcode=const][data=2][level=5];
+mul16[opcode=mul][level=3];
+mul17[opcode=mul][level=6];
+mul18[opcode=mul][level=7];
+add19[opcode=add][level=2];
+const20[opcode=const][data=220][level=2];
+store21[opcode=store][name=b][level=7];
+add22[opcode=add][level=1];
+const23[opcode=const][data=1][level=1];
+load24[opcode=load][name=a][level=3];
+load25[opcode=load][name=c1][level=3];
+const26[opcode=const][data=220][level=3];
+add27[opcode=add][level=3];
+const28[opcode=const][data=0][level=3];
+add29[opcode=add][level=4];
+const30[opcode=const][data=0][level=4];
+add31[opcode=add][level=5];
+const32[opcode=const][data=0][level=5];
+add33[opcode=add][level=6];
+const34[opcode=const][data=0][level=6];
+add35[opcode=add][level=3];
+const36[opcode=const][data=0][level=3];
+add37[opcode=add][level=4];
+const38[opcode=const][data=0][level=4];
+add39[opcode=add][level=5];
+const40[opcode=const][data=0][level=5];
+add41[opcode=add][level=6];
+const42[opcode=const][data=0][level=6];
+load2->mul3[operand=0][size=32]; //a->mul
+load24->mul16[operand=1][size=32]; //a->mul
+mul3->mul7[operand=0][size=32]; //mul->mul
+mul3->mul13[operand=0][size=32]; //mul->mul
+load5->mul7[operand=1][size=32]; //c1->mul
+load25->mul16[operand=0][size=32]; //c1->mul
+mul7->arl8[operand=0][size=32]; //mul->ashr
+arl8->mul17[operand=1][size=32]; //ashr->mul
+load12->mul13[operand=1][size=32]; //m->mul
+mul13->arl14[operand=0][size=32]; //mul->ashr
+arl14->add33[operand=0][size=32]; //ashr->mul
+mul16->add29[operand=0][size=32]; //mul->mul
+mul17->mul18[operand=0][size=32]; //mul->mul
+mul18->store21[operand=0][size=32]; //mul->b
+add22->add0[operand=1][size=32]; //add->gep_add_sgh
+add22->add10[operand=1][size=32]; //add->gep_add_sgh
+add22->add19[operand=1][size=32]; //add->gep_add_sgh
+add22->add22[operand=0][size=32]; //add->add
+const1->add0[operand=0][size=32]; //base->gep_add_sgh
+add0->load2[operand=0][size=32]; //gep_add_sgh->a
+const4->mul3[operand=1][size=32]; //3->mul
+const6->load5[operand=0][size=32]; //base->c1
+const9->arl8[operand=1][size=32]; //2->ashr
+const11->add10[operand=0][size=32]; //base->gep_add_sgh
+add10->add27[operand=0][size=32]; //gep_add_sgh->m
+const15->arl14[operand=1][size=32]; //2->ashr
+const20->add19[operand=0][size=32]; //base->gep_add_sgh
+add19->add35[operand=0][size=32]; //gep_add_sgh->b
+const23->add22[operand=1][size=32]; //1->add
+add0->load24[operand=0][size=32]; //gep_add_sgh->a
+const26->load25[operand=0][size=32]; //base->c1
+const28->add27[operand=1][size=32];//0->add27
+add27->load12[operand=0][size=32]; //gep_add_sgh->m
+const30->add29[operand=1][size=32];//0->add29
+add29->add31[operand=0][size=32];//0->add29
+const32->add31[operand=1][size=32];//0->add31
+add31->mul17[operand=0][size=32]; //mul->mul
+const34->add33[operand=1][size=32];//0->add33
+add33->mul18[operand=1][size=32]; //ashr->mul
+const36->add35[operand=1][size=32];//0->add35
+add35->add37[operand=0][size=32];//0->add35
+const38->add37[operand=1][size=32];//0->add37
+add37->add39[operand=0][size=32];//0->add37
+const40->add39[operand=1][size=32];//0->add39
+add39->add41[operand=0][size=32];//0->add39
+const42->add41[operand=1][size=32];//0->add41
+add41->store21[operand=1][size=32]; //gep_add_sgh->b
+}

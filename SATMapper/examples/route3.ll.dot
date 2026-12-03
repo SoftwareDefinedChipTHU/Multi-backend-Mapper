@@ -1,0 +1,5 @@
+digraph route3 {
+loadi1[opcode=loadi][level=0];
+storei2[opcode=storei][level=0];
+loadi1 -> storei2[operand=0];
+}

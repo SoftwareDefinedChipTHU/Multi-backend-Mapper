@@ -1,0 +1,5 @@
+# LS mask selects the last two PEs (2,3). With upper=1, only 2->1->0->3 is feasible.
+[1 0 0 1]
+[1 1 0 0]
+[0 1 1 0]
+[0 0 0 1]

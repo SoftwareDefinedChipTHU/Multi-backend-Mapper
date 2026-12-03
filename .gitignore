@@ -1,0 +1,53 @@
+# Build and temporary directories
+AriadneMapper/mapperfirst/build/
+AriadneMapper/mapperfirst/x64/
+AriadneMapper/mapperfirst/migration_backups/
+SATMapper/build/
+SATMapper/CaDiCaL/build/
+SATMapper/CaDiCaL/makefile
+SATMapper/CaDiCaL/src/makefile
+SATMapper/CaDiCaL/configure.log
+
+# Compiled binaries & objects (keep SATMapper/bin/ prebuilt Cygwin executables)
+*.exe
+!SATMapper/bin/*.exe
+*.o
+*.d
+*.obj
+*.pdb
+*.ilk
+*.lib
+*.exp
+
+# Visual Studio local state
+.vs/
+*.user
+*.suo
+*.sln.docstates
+*.VC.db
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Generated runtime & mapping outputs
+nodes.txt
+edges.txt
+CGRA_shape.txt
+*.map
+*.cluster.map
+*.router.txt
+*.ilp.map
+*.ilp.txt
+*.sat.map
+*.sat.txt
+*.II
+*.checkpoint.json
+*.lp
+*.cnf
+!SATMapper/CaDiCaL/test/**/*.cnf
+*.vars
+
+# OS artifacts
+.DS_Store
+Thumbs.db

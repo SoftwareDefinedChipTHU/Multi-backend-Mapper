@@ -1,0 +1,8 @@
+&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& allocate @A at 1 with size 25
+&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& allocate @B at 26 with size 25
+&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& allocate @E at 51 with size 25
+&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& allocate @C at 76 with size 25
+&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& allocate @D at 101 with size 25
+&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& allocate @F at 126 with size 25
+&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& allocate @G at 151 with size 25
+&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& allocate %0 at 176 with size 1

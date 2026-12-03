@@ -1,0 +1,6 @@
+&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& allocate @stepsizeTable at 1 with size 89
+&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& allocate @indexTable at 90 with size 16
+&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& allocate %0 at 106 with size 1
+&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& allocate %1 at 107 with size 1
+&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& allocate %2 at 108 with size 1
+&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& allocate %3 at 109 with size 1

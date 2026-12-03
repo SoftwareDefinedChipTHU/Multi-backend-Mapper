@@ -1,0 +1,16 @@
+digraph G@router_small{
+const0[opcode=const][data=1][level=0][inner=0][depth=0][canParallel=null];
+const1[opcode=const][data=2][level=0][inner=0][depth=0][canParallel=null];
+add2[opcode=add][level=1][inner=0][depth=0][canParallel=null];
+add3[opcode=add][level=2][inner=0][depth=0][canParallel=null];
+add4[opcode=add][level=2][inner=0][depth=0][canParallel=null];
+add5[opcode=add][level=3][inner=0][depth=0][canParallel=null];
+const0->add2[operand=0];
+const1->add2[operand=1];
+add2->add3[operand=0];
+const0->add3[operand=1];
+add2->add4[operand=0];
+const1->add4[operand=1];
+add3->add5[operand=0];
+add4->add5[operand=1];
+}
