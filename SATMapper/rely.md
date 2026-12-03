@@ -1,22 +1,18 @@
-# 工具依赖
+# Toolchain Dependencies
 
-本目录的代码依赖 CaDiCaL 3.0.1，源码及 MIT 许可证已随包提供，默认无需下载。
-不依赖 AriadneMapper/MCTS 源码、Gurobi、LLVM 或硬件工程目录。
+`SATMapper` depends on CaDiCaL 3.0.1, whose full source code and MIT license are bundled under `CaDiCaL/` (no downloads required). It has no dependencies on `AriadneMapper`/MCTS sources, Gurobi, LLVM, or external RTL directories.
 
-Windows 编译安装 Cygwin，并选择以下包：
+To compile from source on Windows, install **Cygwin** with the following packages:
 
-| 工具包 | 用途 |
+| Package | Purpose |
 | --- | --- |
-| `gcc-g++`、`gcc-core` | C++17 mapper 及 CaDiCaL 编译 |
-| `make`、`binutils` | GNU make、静态库及链接工具 |
-| Cygwin 基础 shell/coreutils、`sed`、`grep`、`awk` | CaDiCaL configure 与构建脚本 |
-| `python3` | `test-cli` / `test-all` 的 Python 检查 |
+| `gcc-g++`, `gcc-core` | Compiles C++17 SAT mapper and CaDiCaL |
+| `make`, `binutils` | GNU `make`, static archiving (`ar`), and linking |
+| Cygwin base shell / `coreutils`, `sed`, `grep`, `awk` | Runs CaDiCaL `configure` and build-header scripts |
+| `python3` | Runs `test-cli` / `test-all` Python CLI checks (stdlib only) |
 
-已验证 Cygwin GCC 12.4.0、GNU make 4.4.1。Windows 构建应在 Cygwin 终端执行，
-确保 `g++`、`gcc`、`make` 来自 Cygwin。Python 检查只使用标准库。
+Verified on Cygwin GCC 12.4.0 / GNU Make 4.4.1 and Linux Ubuntu 24.04 (`g++` 13.3.0 / GNU Make). Run Windows source builds from a Cygwin terminal with Cygwin's `g++`, `gcc`, and `make` first in `PATH`.
 
-仅运行随包 Windows exe 时，安装 Cygwin 基础运行环境并将其 `bin` 加入 PATH，
-让系统能找到 `cygwin1.dll`；无需安装 Gurobi，也无需先编译 MCTS。
+To run only the prebuilt executables in `SATMapper/bin/`, install the minimal Cygwin runtime and add its `bin` directory (e.g., `D:\cygwin64\bin` or `C:\cygwin64\bin`) to `PATH` so `cygwin1.dll` is visible; neither Gurobi nor an MCTS build is required.
 
-Linux 可使用 C++17 GCC/G++、GNU make、POSIX shell 工具和 Python 3 重新编译，
-生成的本机可执行文件保持 makefile 中的 `.exe` 命名。
+On Linux, build directly with `make -j4 all minrouting test-all` using a C++17 `g++` compiler, GNU `make`, standard POSIX shell tools, and `python3` (the compiled binaries retain the `.exe` names specified in `makefile`).

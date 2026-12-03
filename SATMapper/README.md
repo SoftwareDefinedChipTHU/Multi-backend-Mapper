@@ -1,98 +1,89 @@
-# 独立 SAT Mapper
+# Standalone SAT Mapper
 
-`satmapper` 支持原 PE mesh 和独立 router array，不依赖 MCTS 或 Gurobi。
-这里的 mapper 源码与当前工程 SAT 源码一致，CaDiCaL 3.0.1 源码及许可证包含在
-`CaDiCaL/` 中。编译使用本目录内的相对路径，可以整体复制到其他位置。
+`satmapper` supports both P2P PE meshes and dedicated router arrays without depending on MCTS or Gurobi. Its SAT formulation matches the paper's exact SAT back-end, and the complete CaDiCaL 3.0.1 solver source and MIT license are bundled under `CaDiCaL/`. All build rules use relative paths inside this directory, so `SATMapper/` can be built standalone.
 
-| 文件/目录 | 用途 |
+| File / Directory | Purpose |
 | --- | --- |
-| `SATMapper.cpp/.h`、`SATModel.h` | DOT parser、共享 SAT 模型、结果解码及独立合法性检查 |
-| `RunSATMapper.cpp` | mesh/router 主程序入口 |
-| `SATMapperMinRouting.cpp/.h`、`RunSATMapperMinRouting.cpp` | 原 mesh 最小转发优化版本 |
-| `CaDiCaL/` | 求解器完整源码、构建脚本、测试及 MIT 许可证 |
-| `makefile` | 独立编译及回归测试 |
-| `tests/`、`examples/` | 模型对照测试、CLI 检查及小型输入 |
-| `bin/` | 本机验证过的 Windows Cygwin 可执行文件 |
+| `SATMapper.cpp/.h`, `SATModel.h` | DOT parser, shared SAT encoder, solution decoder, and independent validator |
+| `RunSATMapper.cpp` | CLI entrypoint for P2P mesh and dedicated router modes |
+| `SATMapperMinRouting.cpp/.h`, `RunSATMapperMinRouting.cpp` | Minimum-forwarding P2P mesh SAT mapper |
+| `CaDiCaL/` | Bundled CaDiCaL 3.0.1 source, configure/build scripts, test suite, and MIT license |
+| `makefile` | Standalone build rules and regression suite |
+| `tests/`, `examples/` | Model/oracle tests, CLI smoke checks, and small DFG/topology examples |
+| `bin/` | Prebuilt Windows Cygwin binaries (`satmapper.exe`, `satmapper_minrouting.exe`) |
 
-## 编译
+## Build
 
-Windows 使用 Cygwin 的 GCC/G++ 和 GNU make。在 Cygwin 终端切换到本目录后：
+On Linux or in a Windows **Cygwin** terminal (`gcc`, `g++`, and `make` installed):
 
 ```bash
+# In Cygwin, ensure Cygwin tools come first in PATH:
 export PATH=/usr/bin:/bin:$PATH
+
 make -j2 all minrouting
 make install-bin
 ```
 
-第一次编译会自动配置并编译包内 CaDiCaL。输出为 `build/sat/satmapper.exe`
-与 `build/sat/satmapper_minrouting.exe`；`install-bin` 将它们放入 `bin/`。
-工具安装要求见 [rely.md](rely.md)。本目录不包含编译缓存、历史日志或历史 map。
+The first build configures and compiles CaDiCaL (`CaDiCaL/build/libcadical.a`), then builds `build/sat/satmapper.exe` and `build/sat/satmapper_minrouting.exe`; `make install-bin` strips and copies them into `bin/`. See [rely.md](rely.md) for toolchain prerequisites. No build caches, historical logs, or old map outputs are included in source tracking.
 
-## mesh / router 开关
+## Mesh and Router Modes
 
-八互联 router、6×6×16 的静态映射配置：
+6x6x16 8-neighbor dedicated router mapping:
 
 ```bash
 ./bin/satmapper.exe --dot examples/tiny.ll.dot --cgra 36 --upper 16 --ls-count 12 --router 1 --router-like 1 --router-slots 16 --max-fanout 4 --max-route 3 --time-limit 2000 --output result-router --json result-router.json
 ```
 
-四互联设置 `--router-like 2`。原 mesh 设置 `--router 0`：
+Use `--router-like 2` for a 4-neighbor interconnect, and `--router 0` for a P2P PE mesh:
 
 ```bash
 ./bin/satmapper.exe --dot examples/tiny.ll.dot --cgra 36 --upper 16 --ls-count 12 --router 0 --router-like 1 --max-fanout 4 --max-route 3 --time-limit 2000 --output result-mesh --json result-mesh.json
 ```
 
-`--dot` 可以指向任意输入 DOT，`--topology FILE` 可导入自定义有向矩阵，
-只有值 1 表示物理链路，兼容 `CGRA_shape.txt` 的格式。
+For minimum-forwarding P2P mesh mapping (`satmapper_minrouting.exe`, which is mesh-only and does not take `--router`):
 
-| 参数 | 默认值与含义 |
+```bash
+./bin/satmapper_minrouting.exe --dot examples/tiny.ll.dot --cgra 36 --upper 16 --ls-count 12 --max-fanout 4 --max-route 3 --output result-min --json result-min.json
+```
+
+`--dot` accepts any input DOT file, and `--topology FILE` imports a custom directed adjacency matrix where `1` indicates a physical link (compatible with `CGRA_shape.txt`).
+
+| Option | Default and Meaning |
 | --- | --- |
-| `--router` | 默认 0；0=PE mesh，1=独立 router 树 |
-| `--router-like` | 默认 1；1=八互联，2=四互联，含本地连接及边界环绕 |
-| `--cgra` / `--upper` | 36 PE / 每 PE 16 条指令 |
-| `--router-slots` | 16；大于 1 的二次幂，限制每 router 不同 source-tag 数 |
-| `--max-fanout` | mesh 默认 4，router 默认 0；0 关闭 fanout 拆分 |
-| `--max-route` | 默认 2；mesh 计 PE 链路，router 计 router-to-router 链路 |
-| `--ls-count` | upper>1 时默认最后两行，否则所有 PE；显式 N 表示最后 N 个 PE 支持 LS |
-| `--time-limit` | 默认 1000 秒，0 无限制；约束 CaDiCaL 求解阶段 |
-| `--output` | 输出前缀，默认输入 DOT 路径 |
-| `--json` / `--dump-cnf` | 统计 JSON / DIMACS 及 `.vars` 变量索引 |
+| `--router` | Default `0`; `0` = P2P PE mesh, `1` = dedicated router tree |
+| `--router-like` | Default `1`; `1` = 8-neighbor, `2` = 4-neighbor (both with local link and wraparound) |
+| `--cgra` / `--upper` | `36` PEs / `16` instructions per PE |
+| `--router-slots` | `16` (power of 2 `> 1`); max distinct source-tag entries per router |
+| `--max-fanout` | Default `4` (mesh) / `0` (router); `0` disables fan-out splitting |
+| `--max-route` | Default `2`; hop limit (`PE` links in mesh, router-to-router links in router mode) |
+| `--ls-count` | Last 2 PE rows if `upper > 1`, else all PEs; explicit `N` sets last `N` PEs as LS |
+| `--time-limit` | Default `1000` s (`0` = unlimited); bounds CaDiCaL solving phase |
+| `--output` | Output prefix (defaults to the input DOT path) |
+| `--json` / `--dump-cnf` | Write JSON statistics / DIMACS `.cnf` and `.vars` variable map |
 
-mesh 中，原指令和不同 source 的中间转发均计入 PE 容量。
-router 中，PE 只计指令，router 单独计 source-tag 表项；同源多播共享树，
-注入和回收端的 router 也计表项，并检查唯一上游及合法树结构。
-router 路径编码是 `PE -> PE+P -> ... -> PE+P -> PE`，P 是 PE 总数。
-直接互联依赖保留 PE 两端路径，注入/回收不计入 router 跳数。
+In mesh mode, both original instructions and forwarding operations for distinct sources consume PE instruction slots. In router mode, PEs only hold compute/memory instructions while routers track distinct source-tag entries; multicast from the same source shares a tree, injection/ejection routers also account for their tag entries, and the validator verifies unique upstream drivers and valid tree routing. Router paths are encoded as `PE -> PE+P -> ... -> PE+P -> PE`, where `P` is total PE count; directly adjacent dependencies keep 2-endpoint PE paths without counting injection/ejection toward `--max-route`.
 
-输出为 `<前缀>.sat.map` 和 `<前缀>.sat.txt`。成功 map 自动经过路径、
-LS、PE/router 容量等独立检查，JSON 的 `validation` 为 `PASS`。
-退出码：0=SAT，2=UNSAT，3=UNKNOWN/求解超时，1=输入或输出错误。
-参数沿用原 SAT 主程序的 `--option value` 写法。
+Outputs are written as `<prefix>.sat.map` and `<prefix>.sat.txt`. Valid solutions automatically pass independent path, load/store, and PE/router capacity checks (with `"validation": "PASS"` in JSON output). Exit codes: `0` = SAT, `2` = UNSAT, `3` = UNKNOWN / solver timeout, `1` = input or output error. All flags use `--option value` syntax.
 
-这是静态 placement/routing mapper，阵列数值执行由硬件项目的 TB 检查。
-`--time-limit` 不包含整个进程的 parser/建模耗时，需要总进程上限时应由调用者
-设置外部 watchdog。
+This is a static placement/routing mapper; cycle-accurate numerical execution is verified separately by hardware testbenches. `--time-limit` applies to the CaDiCaL solve phase (excluding parsing/encoding), so external watchdogs should be used if a strict wall-clock cap is needed.
 
-## 运行测试
+## Running Tests
 
 ```bash
 make -j2 test-all
 ```
 
-包含 mesh 独立穷举对照、router 384 组有向拓扑对照、最小转发优化检查，
-以及四/八互联、三跳路径 ABI、DIMACS/赋值导出、无解和错误参数的 CLI 检查。
-测试输出写入本目录的 `build/`。
+Runs `test` (exhaustive mesh oracle checks), `test-router` (384 directed router topologies), `test-minrouting` (minimum forwarding optimization), and `test-cli` (`tests/sat_cli_smoke.py` covering 4/8-neighbor interconnects, 3-hop ABI, DIMACS/assignment dumps, UNSAT, and invalid flags). All test artifacts stay inside `build/`.
 
-可单独执行 `test`、`test-router`、`test-minrouting` 或 `test-cli`。
-模型测试与 CLI 测试不启动阵列仿真。
+Individual targets `test`, `test-router`, `test-minrouting`, and `test-cli` can also be invoked separately without running RTL array simulation.
 
-## Windows PowerShell 使用
+## Windows PowerShell Usage
 
-将安装的 Cygwin `bin` 加入 PATH 后，可直接运行：
+Add Cygwin's `bin` directory (e.g., `D:\cygwin64\bin` or `C:\cygwin64\bin`) to `PATH` so `cygwin1.dll` can be loaded, then run directly:
 
 ```powershell
+$env:Path = "D:\cygwin64\bin;$env:Path"
 ./bin/satmapper.exe --dot examples/tiny.ll.dot --router 1 --router-like 1 --max-fanout 4 --max-route 3 --output result --json result.json
 ```
 
-预编译文件已静态链接 C++/GCC 运行库，只需要 Cygwin 的 `cygwin1.dll`。
-它们包含自己的 SAT 求解器，不会调用外部 MCTS 或 ILP 程序。
+The prebuilt binaries in `bin/` statically link `libstdc++`/`libgcc` so only `cygwin1.dll` is needed at runtime; no Gurobi or MCTS build is required.

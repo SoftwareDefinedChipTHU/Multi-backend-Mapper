@@ -30,12 +30,11 @@ This repository provides a unified multi-backend CGRA placement-and-routing comp
 │       ├── CsourceTest/                   # C benchmark sources & LLVM/DFG lowering scripts
 │       ├── scripts/                       # Python auditors (audit_mcts.py, audit_router.py) & check scripts
 │       ├── tests/                         # C++ unit & ILP/router regression tests
-│       ├── BUILD_AND_USAGE.md             # Detailed MCTS/ILP build & CLI reference (Chinese)
-│       └── doc/                           # MCTS optimization, router ABI, and parameter notes
+│       └── BUILD_AND_USAGE.md             # Detailed MCTS/ILP build & CLI reference
 └── SATMapper/                             # Standalone CaDiCaL SAT mapper
     ├── makefile                           # Cygwin / Linux GNU make build & test suite
-    ├── rely.md                            # Toolchain dependencies (Chinese)
-    ├── README.md                          # Detailed SAT mapper reference (Chinese)
+    ├── rely.md                            # Toolchain dependencies
+    ├── README.md                          # Detailed SAT mapper reference
     ├── RunSATMapper.cpp / SATMapper.* / SATModel.h
     ├── RunSATMapperMinRouting.cpp / SATMapperMinRouting.*
     ├── CaDiCaL/                           # Bundled CaDiCaL 3.0.1 source & MIT license
@@ -252,7 +251,6 @@ Runs `test` (mesh exhaustive check), `test-router` (384 directed topologies), `t
 
 ## 5. Additional Documentation and Licenses
 
-- Detailed MCTS & ILP build/CLI guide (Chinese): [AriadneMapper/mapperfirst/BUILD_AND_USAGE.md](AriadneMapper/mapperfirst/BUILD_AND_USAGE.md)
-- Detailed SAT mapper guide (Chinese): [SATMapper/README.md](SATMapper/README.md) & [SATMapper/rely.md](SATMapper/rely.md)
-- MCTS architecture, parameter, and router specs: [AriadneMapper/mapperfirst/doc/](AriadneMapper/mapperfirst/doc)
+- Detailed MCTS & ILP build/CLI guide: [AriadneMapper/mapperfirst/BUILD_AND_USAGE.md](AriadneMapper/mapperfirst/BUILD_AND_USAGE.md)
+- Detailed SAT mapper guide: [SATMapper/README.md](SATMapper/README.md) & [SATMapper/rely.md](SATMapper/rely.md)
 - Bundled CaDiCaL 3.0.1 license (MIT): [SATMapper/CaDiCaL/LICENSE](SATMapper/CaDiCaL/LICENSE)
