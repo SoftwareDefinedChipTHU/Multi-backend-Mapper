@@ -70,15 +70,16 @@ This repository provides a unified multi-backend CGRA placement-and-routing comp
 From `AriadneMapper/mapperfirst`:
 
 ```powershell
-# PowerShell: configure Gurobi path if needed
-$env:GUROBI_HOME = "D:/Gurobi/win64"
-$env:Path = "$env:GUROBI_HOME/bin;$env:Path"
+# PowerShell: set GUROBI_HOME (e.g., C:/gurobi1001/win64 or D:/Gurobi/win64)
+# and ensure Gurobi bin + POSIX tools (mkdir/rm, e.g. Git\usr\bin) are in PATH
+$env:GUROBI_HOME = "C:/gurobi1001/win64"
+$env:Path = "$env:GUROBI_HOME/bin;C:\Program Files\Git\usr\bin;$env:Path"
 
 # Build standalone MCTS (x64/Release/mapRelease.exe)
-mingw32-make -j4 mcts GUROBI_HOME=D:/Gurobi/win64 GUROBI_VERSION=100
+mingw32-make -j4 mcts GUROBI_HOME=$env:GUROBI_HOME GUROBI_VERSION=100
 
 # Or build both MCTS and unified --ilp 0|1 backend (x64/Backend/mapBackend.exe)
-mingw32-make -j4 all-backends GUROBI_HOME=D:/Gurobi/win64 GUROBI_VERSION=100
+mingw32-make -j4 all-backends GUROBI_HOME=$env:GUROBI_HOME GUROBI_VERSION=100
 ```
 
 *(Optional MSVC 2022 build in an x64 Developer PowerShell)*:
@@ -199,7 +200,7 @@ The first build configures and compiles `CaDiCaL/build/libcadical.a`, then build
 
 ### Run SAT
 
-From `SATMapper/` (either in Cygwin/Linux, or in Windows PowerShell with Cygwin's `bin` in `PATH` using the bundled binaries in `SATMapper/bin/`):
+From `SATMapper/` (in Cygwin/Linux, or in Windows PowerShell with Cygwin's `bin` added to `PATH` so `cygwin1.dll` can be loaded, e.g. `$env:Path = "D:\cygwin64\bin;$env:Path"`):
 
 - **6x6x16 Dedicated Router SAT (`--router 1`, 8-neighbor)**:
   ```bash
@@ -213,10 +214,10 @@ From `SATMapper/` (either in Cygwin/Linux, or in Windows PowerShell with Cygwin'
     --router 0 --router-like 1 --max-fanout 4 --max-route 3 \
     --time-limit 2000 --output result-mesh --json result-mesh.json
   ```
-- **Minimum-Routing P2P Mesh SAT**:
+- **Minimum-Routing P2P Mesh SAT** (P2P mesh-only binary; do not pass `--router`):
   ```bash
   ./bin/satmapper_minrouting.exe --dot examples/tiny.ll.dot --cgra 36 --upper 16 --ls-count 12 \
-    --router 0 --router-like 1 --max-fanout 4 --max-route 3 --output result-min --json result-min.json
+    --max-fanout 4 --max-route 3 --output result-min --json result-min.json
   ```
 - You can pass any benchmark DOT via `--dot`, e.g. `--dot ../AriadneMapper/mapperfirst/dot/ataxno.ll.dot`, or import a custom topology via `--topology FILE`.
 - Exit codes: `0` = SAT (feasible), `2` = UNSAT, `3` = UNKNOWN / timeout, `1` = I/O or CLI error.

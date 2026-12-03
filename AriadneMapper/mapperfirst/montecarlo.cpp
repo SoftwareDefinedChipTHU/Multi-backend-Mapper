@@ -4,7 +4,6 @@
 #include "auto_b.h"
 #include "cluster_mapping_validator.h"
 #include "dynamic_mapping_validator.h"
-#include<Windows.h>
 #include <random>
 #define DEBU 1
 
