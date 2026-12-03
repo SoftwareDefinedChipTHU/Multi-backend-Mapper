@@ -14,6 +14,7 @@ This repository provides a unified multi-backend CGRA placement-and-routing comp
 .
 ├── README.md                              # This build and usage guide
 ├── benchmark/                             # 15 C benchmark sources (7 control-intensive + 8 regular kernels)
+├── benchmark_dot/                         # 15 whole-program DFG DOT inputs matching benchmark/*.c
 ├── AriadneMapper/
 │   └── mapperfirst/                       # MCTS + Gurobi ILP unified C++17 mapper
 │       ├── makefile                       # MinGW-w64 build & regression suite (mcts / backend / all-backends / test)
@@ -42,6 +43,30 @@ This repository provides a unified multi-backend CGRA placement-and-routing comp
     ├── tests/                             # Exhaustive C++ & CLI regression tests
     └── bin/                               # Prebuilt Windows Cygwin binaries (satmapper.exe, satmapper_minrouting.exe)
 ```
+
+---
+
+## Benchmark Suite
+
+The repository provides all **15 whole-program benchmarks** (7 control-intensive and 8 regular MachSuite/PolyBench kernels) as both C sources (`benchmark/`) and ready-to-map DFG DOT inputs (`benchmark_dot/`). Pass any `benchmark_dot/*.ll.dot` file directly to MCTS (`--infile`), ILP (`--ilp 1 --infile`), or SAT (`--dot`).
+
+| Benchmark | Category | C Source (`benchmark/`) | DFG DOT (`benchmark_dot/`) |
+| --- | --- | --- | --- |
+| DAG | Control-Intensive | [`benchmark/agent_schedule_core_small.c`](benchmark/agent_schedule_core_small.c) | [`benchmark_dot/schedule.ll.dot`](benchmark_dot/schedule.ll.dot) |
+| Robot | Control-Intensive | [`benchmark/robot_collision_core_small.c`](benchmark/robot_collision_core_small.c) | [`benchmark_dot/robot.ll.dot`](benchmark_dot/robot.ll.dot) |
+| BFS | Control-Intensive | [`benchmark/bfs.c`](benchmark/bfs.c) | [`benchmark_dot/bfs_bulk.ll.dot`](benchmark_dot/bfs_bulk.ll.dot) |
+| NW | Control-Intensive | [`benchmark/nwno.c`](benchmark/nwno.c) | [`benchmark_dot/nwno.ll.dot`](benchmark_dot/nwno.ll.dot) |
+| BM25 | Control-Intensive | [`benchmark/bm25_score_core.c`](benchmark/bm25_score_core.c) | [`benchmark_dot/bm25.ll.dot`](benchmark_dot/bm25.ll.dot) |
+| TopK | Control-Intensive | [`benchmark/hybrid_merge_score_topk_core.c`](benchmark/hybrid_merge_score_topk_core.c) | [`benchmark_dot/hybrid_topk.ll.dot`](benchmark_dot/hybrid_topk.ll.dot) |
+| LexRank | Control-Intensive | [`benchmark/lexrank_rank_core.c`](benchmark/lexrank_rank_core.c) | [`benchmark_dot/lexrank.ll.dot`](benchmark_dot/lexrank.ll.dot) |
+| ATAX | Regular | [`benchmark/atax.c`](benchmark/atax.c) | [`benchmark_dot/atax.ll.dot`](benchmark_dot/atax.ll.dot) |
+| GEMM | Regular | [`benchmark/gemm.c`](benchmark/gemm.c) | [`benchmark_dot/gemm.ll.dot`](benchmark_dot/gemm.ll.dot) |
+| 2MM | Regular | [`benchmark/kernel_2mm.c`](benchmark/kernel_2mm.c) | [`benchmark_dot/kernel_2mm.ll.dot`](benchmark_dot/kernel_2mm.ll.dot) |
+| 3MM | Regular | [`benchmark/kernel_3mm.c`](benchmark/kernel_3mm.c) | [`benchmark_dot/kernel_3mm.ll.dot`](benchmark_dot/kernel_3mm.ll.dot) |
+| SpMV | Regular | [`benchmark/spmv.c`](benchmark/spmv.c) | [`benchmark_dot/spmv.ll.dot`](benchmark_dot/spmv.ll.dot) |
+| KMP | Regular | [`benchmark/kmp.c`](benchmark/kmp.c) | [`benchmark_dot/kmp.ll.dot`](benchmark_dot/kmp.ll.dot) |
+| Viterbi | Regular | [`benchmark/viterbi.c`](benchmark/viterbi.c) | [`benchmark_dot/viterbi.ll.dot`](benchmark_dot/viterbi.ll.dot) |
+| MSort | Regular | [`benchmark/mergesort.c`](benchmark/mergesort.c) | [`benchmark_dot/mergesort.ll.dot`](benchmark_dot/mergesort.ll.dot) |
 
 ---
 
