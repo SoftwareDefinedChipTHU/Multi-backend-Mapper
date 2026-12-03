@@ -13,6 +13,7 @@ This repository provides a unified multi-backend CGRA placement-and-routing comp
 ```text
 .
 ├── README.md                              # This build and usage guide
+├── benchmark/                             # 15 C benchmark sources (7 control-intensive + 8 regular kernels)
 ├── AriadneMapper/
 │   └── mapperfirst/                       # MCTS + Gurobi ILP unified C++17 mapper
 │       ├── makefile                       # MinGW-w64 build & regression suite (mcts / backend / all-backends / test)
